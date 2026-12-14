@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <linearGradient id="space" x1="0" y1="0" x2="600" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="60%" stop-color="#181224"/>
+      <stop offset="100%" stop-color="#070709"/>
+    </linearGradient>
+    <radialGradient id="nebula" cx="62%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35"/>
+      <stop offset="65%" stop-color="#E50914" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#070709" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#space)"/>
+  <rect width="600" height="800" fill="url(#nebula)"/>
+  <circle cx="120" cy="150" r="2" fill="#F8FAFC" fill-opacity="0.75"/>
+  <circle cx="480" cy="120" r="2.5" fill="#F8FAFC" fill-opacity="0.85"/>
+  <circle cx="410" cy="210" r="1.5" fill="#F8FAFC" fill-opacity="0.6"/>
+  <circle cx="195" cy="260" r="2" fill="#F8FAFC" fill-opacity="0.7"/>
+  <circle cx="300" cy="360" r="130" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="6 8"/>
+  <circle cx="360" cy="260" r="56" fill="#F59E0B" fill-opacity="0.88"/>
+  <path d="M220 430L330 340L290 470L255 445L220 430Z" fill="#F5F5F7"/>
+  <path d="M255 445L190 545" stroke="#E50914" stroke-width="5" stroke-linecap="round"/>
+  <path d="M275 458L225 535" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+  <rect x="36" y="36" width="528" height="728" rx="8" stroke="#FFFFFF" stroke-opacity="0.08"/>
+</svg>

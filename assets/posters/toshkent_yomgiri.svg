@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <linearGradient id="rainbg" x1="0" y1="0" x2="0" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14171F"/>
+      <stop offset="65%" stop-color="#0D1017"/>
+      <stop offset="100%" stop-color="#070709"/>
+    </linearGradient>
+    <radialGradient id="streetlamp" cx="50%" cy="46%" r="45%">
+      <stop offset="0%" stop-color="#E50914" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#070709" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#rainbg)"/>
+  <rect width="600" height="800" fill="url(#streetlamp)"/>
+  <rect x="292" y="130" width="16" height="470" fill="#272732"/>
+  <path d="M235 160H365L350 185H250L235 160Z" fill="#F5F5F7" fill-opacity="0.75"/>
+  <circle cx="300" cy="215" r="38" fill="#F59E0B" fill-opacity="0.28"/>
+  <line x1="120" y1="90" x2="105" y2="210" stroke="#94A3B8" stroke-opacity="0.25" stroke-width="1.5"/>
+  <line x1="185" y1="160" x2="170" y2="290" stroke="#94A3B8" stroke-opacity="0.2" stroke-width="1.5"/>
+  <line x1="430" y1="110" x2="415" y2="245" stroke="#94A3B8" stroke-opacity="0.25" stroke-width="1.5"/>
+  <line x1="480" y1="220" x2="465" y2="355" stroke="#94A3B8" stroke-opacity="0.2" stroke-width="1.5"/>
+  <ellipse cx="300" cy="610" rx="190" ry="34" fill="#E50914" fill-opacity="0.2"/>
+  <path d="M265 480C265 450 335 450 335 480L350 605H250L265 480Z" fill="#0B0B0F"/>
+  <circle cx="300" cy="435" r="24" fill="#0B0B0F"/>
+  <rect x="36" y="36" width="528" height="728" rx="8" stroke="#FFFFFF" stroke-opacity="0.08"/>
+</svg>

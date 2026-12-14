@@ -1,0 +1,6 @@
+{
+  "name": "KINO OLAMI",
+  "description": "Zamonaviy, minimalist va tezkor kino katalogi va tomosha platformasi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

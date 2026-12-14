@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KINO OLAMI — Zamonaviy Kino Platformasi</title>
+    <meta
+      name="description"
+      content="KINO OLAMI — o‘zbek va jahon kinosining saralangan katalogi, tezkor qidiruv, janrlar bo‘yicha filtrlash va shaxsiy sevimlilar ro‘yxati."
+    />
+    <meta property="og:title" content="KINO OLAMI — Zamonaviy Kino Platformasi" />
+    <meta
+      property="og:description"
+      content="O‘zbek va jahon kinosining saralangan katalogi, tezkor qidiruv va qulay tomosha platformasi."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#070709" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Asosiy kontentga o‘tish</a>
+
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="#bosh-sahifa" class="brand-wordmark" data-nav-reset="all">
+          KINO OLAMI
+        </a>
+
+        <nav class="main-nav" aria-label="Asosiy navigatsiya">
+          <a href="#bosh-sahifa" class="nav-link is-active" data-nav="home">Bosh sahifa</a>
+          <a href="#kinolar" class="nav-link" data-nav="movies">Kinolar</a>
+          <a href="#janrlar" class="nav-link" data-nav="genres">Janrlar</a>
+          <a href="#kinolar" class="nav-link" data-nav="new">Yangi kinolar</a>
+          <a href="#kinolar" class="nav-link" data-nav="favorites">
+            Sevimlilar <span class="nav-count" id="nav-fav-count" aria-live="polite">0</span>
+          </a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="icon-action-btn"
+            id="header-search-toggle"
+            aria-label="Qidiruvni ochish"
+            aria-expanded="false"
+            aria-controls="header-search-panel"
+          >
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span class="action-label-desktop">Qidiruv</span>
+          </button>
+
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobile-menu-toggle"
+            aria-label="Menyuni ochish"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+          >
+            <svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="header-search-panel" id="header-search-panel" hidden>
+        <div class="container search-panel-inner">
+          <label class="visually-hidden" for="header-search-input">Kino nomi bo‘yicha qidirish</label>
+          <div class="search-input-wrap">
+            <svg class="search-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="header-search-input"
+              class="search-input"
+              placeholder="Kino nomi, janri yoki rejissyor bo‘yicha qidiring..."
+              autocomplete="off"
+            />
+            <button type="button" class="search-clear-btn" id="header-search-clear" aria-label="Qidiruvni tozalash" hidden>
+              Tozalash
+            </button>
+          </div>
+          <button type="button" class="btn-ghost btn-sm" id="header-search-close">Yopish</button>
+        </div>
+      </div>
+
+      <div class="mobile-nav-drawer" id="mobile-nav-drawer" hidden>
+        <nav class="container mobile-nav-list" aria-label="Mobil navigatsiya">
+          <a href="#bosh-sahifa" class="mobile-nav-link is-active" data-nav="home">Bosh sahifa</a>
+          <a href="#kinolar" class="mobile-nav-link" data-nav="movies">Kinolar</a>
+          <a href="#janrlar" class="mobile-nav-link" data-nav="genres">Janrlar</a>
+          <a href="#kinolar" class="mobile-nav-link" data-nav="new">Yangi kinolar</a>
+          <a href="#kinolar" class="mobile-nav-link" data-nav="favorites">
+            Sevimlilar <span class="nav-count" id="mobile-fav-count">0</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero-section" id="bosh-sahifa" aria-label="Tanlangan kino">
+        <div class="hero-media">
+          <img
+            id="hero-backdrop"
+            src="/src/assets/images/hero_kino_olami_1797243838529.jpg"
+            alt="KINO OLAMI tanlangan filmi sahnasi"
+            class="hero-img"
+            referrerpolicy="no-referrer"
+          />
+          <div class="hero-scrim" aria-hidden="true"></div>
+        </div>
+
+        <div class="container hero-content">
+          <p class="hero-meta" id="hero-meta">
+            <span>2025</span>
+            <span aria-hidden="true">·</span>
+            <span>Sarguzasht</span>
+            <span aria-hidden="true">·</span>
+            <span>O‘zbek kinolari</span>
+            <span aria-hidden="true">·</span>
+            <span>2 s 18 daq</span>
+            <span aria-hidden="true">·</span>
+            <span>8.9 / 10</span>
+          </p>
+          <h1 class="hero-title" id="hero-title">Qizil Qumlar Karvoni</h1>
+          <p class="hero-description" id="hero-description">
+            Qadimiy Ipak yo‘li chorrahasida yo‘qolgan qo‘lyozmani izlab yo‘lga chiqqan yosh tarixchi va karvonboshining xavf-xatar, sadoqat va kutilmagan kashfiyotlarga boy sayohati.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn-primary" id="hero-watch-btn">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+              </svg>
+              <span>Tomosha qilish</span>
+            </button>
+            <button type="button" class="btn-secondary" id="hero-detail-btn">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+              <span>Batafsil</span>
+            </button>
+            <button
+              type="button"
+              class="btn-icon-outline"
+              id="hero-fav-btn"
+              aria-label="Sevimlilarga qo‘shish"
+              aria-pressed="false"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog-section" id="kinolar" aria-labelledby="catalog-heading">
+        <div class="container">
+          <div class="catalog-header">
+            <div class="catalog-heading-group">
+              <h2 class="section-title" id="catalog-heading">Kino katalogi</h2>
+              <p class="catalog-summary" id="catalog-summary">14 ta film</p>
+            </div>
+            <button type="button" class="btn-ghost btn-sm" id="reset-filters-btn" hidden>
+              Filtrlarni tozalash
+            </button>
+          </div>
+
+          <div class="catalog-controls" id="janrlar">
+            <div class="genre-tabs" id="genre-tabs" role="tablist" aria-label="Kino janrlari">
+              <button type="button" class="genre-tab is-active" role="tab" aria-selected="true" data-genre="all">Barchasi</button>
+              <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="jangari">Jangari</button>
+              <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="komediya">Komediya</button>
+              <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="fantastika">Fantastika</button>
+              <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="drama">Drama</button>
+              <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="sarguzasht">Sarguzasht</button>
+              <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="multfilm">Multfilm</button>
+              <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="dahshat">Dahshat</button>
+              <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="ozbek">O‘zbek kinolari</button>
+            </div>
+
+            <div class="toolbar-filters">
+              <div class="inline-search-wrap">
+                <label class="visually-hidden" for="catalog-search-input">Katalogda qidirish</label>
+                <svg class="inline-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  type="search"
+                  id="catalog-search-input"
+                  class="inline-search-input"
+                  placeholder="Kino qidirish..."
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="select-group">
+                <label class="visually-hidden" for="year-filter">Chiqarilgan yil bo‘yicha</label>
+                <select id="year-filter" class="filter-select">
+                  <option value="all">Barcha yillar</option>
+                  <option value="2025">2025-yil</option>
+                  <option value="2024">2024-yil</option>
+                  <option value="2023">2023-yil</option>
+                  <option value="2022">2022-yil</option>
+                  <option value="older">2021 va oldingi</option>
+                </select>
+              </div>
+
+              <div class="select-group">
+                <label class="visually-hidden" for="sort-select">Saralash</label>
+                <select id="sort-select" class="filter-select">
+                  <option value="rating-desc">Reyting bo‘yicha</option>
+                  <option value="title-asc">Nomi bo‘yicha (A–Z)</option>
+                  <option value="year-desc">Yili bo‘yicha (yangidan)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="status-banner is-error" id="catalog-error" role="alert" hidden>
+            <div class="status-banner-text">
+              <strong id="error-title">Ma’lumotlarni yuklashda xatolik yuz berdi</strong>
+              <p id="error-message">Tarmoq ulanishini tekshiring yoki mahalliy katalogga qayting.</p>
+            </div>
+            <button type="button" class="btn-secondary btn-sm" id="retry-load-btn">Qayta urinish</button>
+          </div>
+
+          <div class="movie-grid" id="catalog-loading" aria-hidden="true" hidden>
+            <div class="skeleton-card">
+              <div class="skeleton-poster"></div>
+              <div class="skeleton-line is-wide"></div>
+              <div class="skeleton-line is-short"></div>
+            </div>
+            <div class="skeleton-card">
+              <div class="skeleton-poster"></div>
+              <div class="skeleton-line is-wide"></div>
+              <div class="skeleton-line is-short"></div>
+            </div>
+            <div class="skeleton-card">
+              <div class="skeleton-poster"></div>
+              <div class="skeleton-line is-wide"></div>
+              <div class="skeleton-line is-short"></div>
+            </div>
+            <div class="skeleton-card">
+              <div class="skeleton-poster"></div>
+              <div class="skeleton-line is-wide"></div>
+              <div class="skeleton-line is-short"></div>
+            </div>
+          </div>
+
+          <div class="movie-grid" id="movie-grid" aria-live="polite"></div>
+
+          <div class="empty-state" id="empty-state" hidden>
+            <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+              <line x1="7" y1="2" x2="7" y2="22"></line>
+              <line x1="17" y1="2" x2="17" y2="22"></line>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <line x1="2" y1="7" x2="7" y2="7"></line>
+              <line x1="2" y1="17" x2="7" y2="17"></line>
+              <line x1="17" y1="17" x2="22" y2="17"></line>
+              <line x1="17" y1="7" x2="22" y2="7"></line>
+            </svg>
+            <h3 class="empty-title" id="empty-title">So‘rovingiz bo‘yicha kino topilmadi</h3>
+            <p class="empty-description" id="empty-description">
+              Boshqa kalit so‘z kiriting yoki tanlangan janr va yil filtrlarini bekor qiling.
+            </p>
+            <button type="button" class="btn-secondary" id="empty-reset-btn">Barcha kinolarni ko‘rsatish</button>
+          </div>
+
+          <div class="pagination-bar" id="pagination-bar" hidden>
+            <button type="button" class="btn-secondary" id="load-more-btn">Yana ko‘rsatish</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand-col">
+          <a href="#bosh-sahifa" class="brand-wordmark" data-nav-reset="all">KINO OLAMI</a>
+          <p class="footer-tagline">
+            O‘zbek va jahon kinosining saralangan katalogi. Minimalist interfeys, tezkor qidiruv va qonuniy kontent tamoyili.
+          </p>
+        </div>
+
+        <nav class="footer-links" aria-label="Sayt bo‘limlari">
+          <button type="button" class="footer-link-btn" data-info-modal="about">Sayt haqida</button>
+          <button type="button" class="footer-link-btn" data-info-modal="contact">Aloqa</button>
+          <button type="button" class="footer-link-btn" data-info-modal="privacy">Maxfiylik siyosati</button>
+        </nav>
+
+        <div class="footer-social" aria-label="Ijtimoiy tarmoqlar">
+          <a
+            href="https://t.me"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-link"
+            aria-label="Telegram sahifamiz"
+          >
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 2L11 13"></path>
+              <path d="M22 2L15 22l-4-9-9-4 20-7z"></path>
+            </svg>
+          </a>
+          <a
+            href="https://instagram.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-link"
+            aria-label="Instagram sahifamiz"
+          >
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+          <a
+            href="https://youtube.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-link"
+            aria-label="YouTube kanalimiz"
+          >
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+              <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <p class="copyright-text">
+          © 2026 KINO OLAMI. Barcha huquqlar himoyalangan. Mualliflik huquqiga rioya qilgan holda faqat rasmiy va litsenziyalangan video manbalari qo‘llab-quvvatlanadi.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Kino tafsilotlari modali -->
+    <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>
+      <div class="modal-dialog modal-detail">
+        <button type="button" class="modal-close-btn" data-close-modal="detail-modal" aria-label="Oynani yopish">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+
+        <div class="detail-layout">
+          <div class="detail-poster-wrap">
+            <img id="detail-poster" src="./assets/poster-fallback.svg" alt="" class="detail-poster" referrerpolicy="no-referrer" />
+          </div>
+
+          <div class="detail-body">
+            <p class="detail-meta" id="detail-meta"></p>
+            <h2 class="detail-title" id="detail-title"></h2>
+            <p class="detail-synopsis" id="detail-synopsis"></p>
+
+            <dl class="detail-specs">
+              <div class="spec-row">
+                <dt>Rejissyor</dt>
+                <dd id="detail-director"></dd>
+              </div>
+              <div class="spec-row">
+                <dt>Rollarda</dt>
+                <dd id="detail-cast"></dd>
+              </div>
+              <div class="spec-row">
+                <dt>Mamlakat</dt>
+                <dd id="detail-country"></dd>
+              </div>
+              <div class="spec-row">
+                <dt>Til</dt>
+                <dd id="detail-language"></dd>
+              </div>
+            </dl>
+
+            <div class="detail-actions">
+              <button type="button" class="btn-primary" id="detail-watch-btn">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                </svg>
+                <span>Tomosha qilish</span>
+              </button>
+              <button type="button" class="btn-secondary" id="detail-fav-btn">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span id="detail-fav-label">Sevimlilarga qo‘shish</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tomosha qilish / Video pleyer modali -->
+    <div class="modal-backdrop" id="watch-modal" role="dialog" aria-modal="true" aria-labelledby="watch-title" hidden>
+      <div class="modal-dialog modal-player">
+        <div class="player-header">
+          <div>
+            <h2 class="player-title" id="watch-title"></h2>
+            <p class="player-subtitle" id="watch-subtitle"></p>
+          </div>
+          <button type="button" class="modal-close-btn is-inline" data-close-modal="watch-modal" aria-label="Pleyerni yopish">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="player-stage" id="player-stage">
+          <video id="cinema-player" class="cinema-video" controls playsinline preload="metadata" hidden></video>
+
+          <div class="player-unavailable" id="player-unavailable" hidden>
+            <svg class="unavailable-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"></path>
+              <path d="M10.59 5H14a2 2 0 0 1 2 2v3.34l1 1L23 7v10"></path>
+              <line x1="1" y1="1" x2="23" y2="23"></line>
+            </svg>
+            <h3>Video hozircha mavjud emas</h3>
+            <p>
+              Ushbu film uchun rasmiy va litsenziyalangan video oqimi hali ulanmagan. KINO OLAMI mualliflik huquqi bilan himoyalangan kontentni ruxsatsiz joylashtirmaydi.
+            </p>
+          </div>
+        </div>
+
+        <details class="admin-source-box">
+          <summary>Administrator: rasmiy video havolasini ulash</summary>
+          <form class="admin-source-form" id="admin-video-form">
+            <label for="admin-video-url" class="admin-label">
+              Rasmiy ruxsat etilgan MP4 yoki WebM havolasi (https:// yoki ./assets/...):
+            </label>
+            <div class="admin-input-row">
+              <input
+                type="url"
+                id="admin-video-url"
+                class="inline-search-input"
+                placeholder="https://example.com/official-film.mp4"
+                autocomplete="off"
+              />
+              <button type="submit" class="btn-primary btn-sm">Saqlash</button>
+              <button type="button" class="btn-ghost btn-sm" id="admin-video-clear">O‘chirish</button>
+            </div>
+            <p class="admin-feedback" id="admin-video-feedback" role="status"></p>
+          </form>
+        </details>
+      </div>
+    </div>
+
+    <!-- Axborot modali (Sayt haqida, Aloqa, Maxfiylik) -->
+    <div class="modal-backdrop" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-modal-title" hidden>
+      <div class="modal-dialog modal-info">
+        <div class="player-header">
+          <h2 class="player-title" id="info-modal-title"></h2>
+          <button type="button" class="modal-close-btn is-inline" data-close-modal="info-modal" aria-label="Yopish">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="info-modal-body" id="info-modal-body"></div>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

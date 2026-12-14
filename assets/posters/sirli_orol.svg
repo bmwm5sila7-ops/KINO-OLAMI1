@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <linearGradient id="ocean" x1="0" y1="0" x2="600" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0C2431"/>
+      <stop offset="52%" stop-color="#132A38"/>
+      <stop offset="100%" stop-color="#07090D"/>
+    </linearGradient>
+    <radialGradient id="moon" cx="50%" cy="32%" r="36%">
+      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#0C2431" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#ocean)"/>
+  <rect width="600" height="800" fill="url(#moon)"/>
+  <circle cx="300" cy="260" r="88" fill="#FDE68A" fill-opacity="0.88"/>
+  <path d="M90 500C170 430 235 415 300 445C365 415 445 435 510 500H90Z" fill="#0D161E"/>
+  <path d="M265 445L305 330L335 445H265Z" fill="#13232E"/>
+  <path d="M0 530Q150 505 300 530T600 530V800H0V530Z" fill="#091017"/>
+  <path d="M60 610H540" stroke="#FDE68A" stroke-opacity="0.22" stroke-width="2"/>
+  <path d="M130 650H470" stroke="#FDE68A" stroke-opacity="0.14" stroke-width="2"/>
+  <rect x="36" y="36" width="528" height="728" rx="8" stroke="#FFFFFF" stroke-opacity="0.08"/>
+</svg>

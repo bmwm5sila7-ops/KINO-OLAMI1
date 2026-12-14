@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <linearGradient id="dawn" x1="0" y1="0" x2="0" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2B1418"/>
+      <stop offset="50%" stop-color="#1E1B2E"/>
+      <stop offset="100%" stop-color="#08090D"/>
+    </linearGradient>
+    <radialGradient id="aura" cx="50%" cy="38%" r="44%">
+      <stop offset="0%" stop-color="#FB923C" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#1E1B2E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#dawn)"/>
+  <rect width="600" height="800" fill="url(#aura)"/>
+  <circle cx="300" cy="300" r="118" fill="#FB923C" fill-opacity="0.88"/>
+  <circle cx="300" cy="300" r="158" stroke="#FDE68A" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="10 10"/>
+  <path d="M180 560C220 490 380 490 420 560V640H180V560Z" fill="#12131A"/>
+  <circle cx="300" cy="460" r="46" fill="#12131A"/>
+  <path d="M240 245L300 185L360 245" stroke="#FDE68A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="36" y="36" width="528" height="728" rx="8" stroke="#FFFFFF" stroke-opacity="0.08"/>
+</svg>
